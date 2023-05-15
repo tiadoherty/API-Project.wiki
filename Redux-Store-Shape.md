@@ -1,12 +1,13 @@
 ```js
 store = {
   session: {
+    // The currently logged in user. If no user is logged in, null
     user: {
-      id: 3,
-      firstName: '',
-      lastName: '',
-      email: '',
-      username: ''
+      id: number,
+      firstName: string,
+      lastName: string,
+      email: string,
+      username: string
     }
   },
   spots: {
@@ -27,8 +28,8 @@ store = {
       updatedAt: ISO-formatted Date,
       avgRating: number,
       previewImage: url,
-      // When navigating to the edit spot page, additional spot information such as review data and spot images are fetched and added to the 
-      // store for a specific spot. 
+      // When navigating to the edit spot page, additional spot information such as review data and spot images
+      // are fetched and added to the store for a specific spot. 
       SpotImages: [
         {
           id: number,
