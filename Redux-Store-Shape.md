@@ -1,72 +1,75 @@
 ```js
 store = {
-  session: {},
+  session: {
+    user: {
+      id: 3,
+      firstName: '',
+      lastName: '',
+      email: '',
+      username: ''
+    }
+  },
   spots: {
-    // Notice there are two slices of state within spots. This is to handle your two different routes for getting a spot.
-    // Refer to your API Docs to get more information.
-    allSpots: {
-      [spotId]: {
-        spotData,
-      },
-      // These optional ordered lists are for you to be able to store an order in which you want your data displayed.
-      // you can do this on the frontend instead of in your slice is state which is why it is optional.
-      optionalOrderedList: [],
-    },
-    // Notice singleSpot has more data that the allSpots slice. Review your API Docs for more information.
-    singleSpot: {
-      spotData,
-      SpotImages: [imagesData],
+    // spots are stored by ID. 
+    '1': {
+      id: number,
+      ownerId: number,
+      address: string,
+      city: string,
+      state: string,
+      country: string,
+      lat: number,
+      lng: number,
+      name: string,
+      description: text,
+      price: number,
+      createdAt: ISO-formatted Date,
+      updatedAt: ISO-formatted Date,
+      avgRating: number,
+      previewImage: url,
+      // When navigating to the edit spot page, additional spot information such as review data and spot images are fetched and added to the 
+      // store for a specific spot. 
+      SpotImages: [
+        {
+          id: number,
+          url: url,
+          preview: boolean // true if this image should be the main or 'preview' image, false otherwise
+        },
+        {
+          id: number,
+          url: url,
+          preview: boolean
+        },
+        // A spot may have many images, however, only the first 5 will be shown.
+        ...
+      ],
       Owner: {
-        ownerData,
+        id: number,
+        firstName: string,
+        lastName: string
       },
+      numReviews: number,
+      avgStarRating: number,
+      reviews: [
+        {
+          id: number,
+          spotId: number,
+          userId: number,
+          review: string,
+          stars: number, // number between 1 and 5
+          createdAt: ISO-formatted date,
+          updatedAt: ISO-formatted date,
+          // Associated user for this review, i.e. who left the review
+          User: {
+            id: number,
+            firstName: string,
+            lastName: string
+          },
+          // Any associated images for this review
+          ReviewImages: []
     },
-  },
-  // Again the idea here is two have separate slices for the different data responses you receive from your routes.
-  // For example, you could use each of these slices specifically for the component you are dealing with on the frontend.
-  reviews: {
-    // When on a single spot, use the spot slice.
-    spot: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        ReviewImages: [imagesData],
-      },
-      optionalOrderedList: [],
-    },
-    // When on the user's reviews, use the user slice.
-    user: {
-      [reviewId]: {
-        reviewData,
-        User: {
-          userData,
-        },
-        Spot: {
-          spotData,
-        },
-        ReviewImages: [imagesData],
-      },
-      optionalOrderedList: [],
-    },
-  },
-  bookings: {
-    user: {
-      [bookingId]: {
-        bookingData,
-        Spot: {
-          spotData,
-        },
-      },
-      optionalOrderedList: [],
-    },
-    // Note here that your responses can actually be different here as well.
-    // HINT: What information should you see if you own this spot? (Refer to API Docs).
-    spot: {
-      [bookingId]: {
-        bookingData,
-      },
-      optionalOrderedList: [],
+    '2': {
+      ...
     },
   },
 };
